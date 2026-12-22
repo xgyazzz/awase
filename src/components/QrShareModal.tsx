@@ -51,7 +51,7 @@ export function QrShareModal({ title, url, onClose }: QrShareModalProps) {
 
   const handleDownloadPng = () => {
     if (!dataUrl) return
-    const safeName = title.replace(/[\\/:*?"<>|]/g, '_').slice(0, 40) || 'schedule'
+    const safeName = title.replace(/[\\/:*?"<>|]/g, '_').slice(0, 40) || 'awase'
     const a = document.createElement('a')
     a.href = dataUrl
     a.download = `${safeName}_qr.png`

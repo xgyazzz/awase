@@ -46,7 +46,7 @@ export function buildGoogleCalendarUrl(
     action: 'TEMPLATE',
     text: event.title,
     dates: `${start}/${end}`,
-    details: event.description || 'ScheduleSync で調整された予定です',
+    details: event.description || 'アワセ (Awase) で調整された予定です',
     ctz: 'Asia/Tokyo',
   })
   return `https://calendar.google.com/calendar/render?${params.toString()}`
@@ -77,15 +77,15 @@ export function buildIcsContent(
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//ScheduleSync//JP',
+    'PRODID:-//Awase//JP',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    `UID:${event.id}-${start}@schedulesync`,
+    `UID:${event.id}-${start}@awase`,
     `DTSTAMP:${now}`,
     `DTSTART;TZID=Asia/Tokyo:${start}`,
     `DTEND;TZID=Asia/Tokyo:${end}`,
     `SUMMARY:${escapeIcsText(event.title)}`,
-    `DESCRIPTION:${escapeIcsText(event.description || 'ScheduleSync で調整された予定です')}`,
+    `DESCRIPTION:${escapeIcsText(event.description || 'アワセ (Awase) で調整された予定です')}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n')

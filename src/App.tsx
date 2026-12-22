@@ -47,10 +47,10 @@ export function App() {
             </div>
             <div>
               <div className="text-sm font-bold tracking-tight text-slate-900">
-                ScheduleSync
+                アワセ
               </div>
               <div className="text-[10px] leading-none text-slate-400">
-                ドラッグ日程調整（仮）
+                Awase · ドラッグ日程調整
               </div>
             </div>
           </button>
