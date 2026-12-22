@@ -6,6 +6,7 @@ import {
   Clock,
   Copy,
   Edit3,
+  QrCode,
   Save,
   Sparkles,
   Star,
@@ -38,6 +39,7 @@ import type {
 import { AvailabilityGrid } from './AvailabilityGrid'
 import { ConfirmModal } from './ConfirmModal'
 import { HeatmapGrid } from './HeatmapGrid'
+import { QrShareModal } from './QrShareModal'
 
 interface EventPageProps {
   eventId: string
@@ -76,6 +78,7 @@ export function EventPage({ eventId, onBackHome }: EventPageProps) {
   const [inspectedKey, setInspectedKey] = useState<SlotKey | null>(null)
   const [hoveredWindowId, setHoveredWindowId] = useState<string | null>(null)
   const [copiedUrl, setCopiedUrl] = useState(false)
+  const [showQrModal, setShowQrModal] = useState(false)
 
   // 確定モーダル用
   const [modalTarget, setModalTarget] = useState<{
@@ -294,6 +297,15 @@ export function EventPage({ eventId, onBackHome }: EventPageProps) {
                 共有URLをコピー
               </>
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowQrModal(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-50"
+          >
+            <QrCode className="h-3.5 w-3.5 text-emerald-600" />
+            QRで共有
           </button>
 
           <button
@@ -682,6 +694,15 @@ export function EventPage({ eventId, onBackHome }: EventPageProps) {
           onConfirm={handleConfirmSlot}
           onUnconfirm={handleUnconfirmSlot}
           onClose={() => setModalTarget(null)}
+        />
+      )}
+
+      {/* QRコード共有モーダル */}
+      {showQrModal && (
+        <QrShareModal
+          title={event.title}
+          url={window.location.href}
+          onClose={() => setShowQrModal(false)}
         />
       )}
     </div>
