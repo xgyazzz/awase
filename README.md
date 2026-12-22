@@ -2,9 +2,9 @@
 
 **ドラッグで塗って、一番合う連続枠を一瞬で見つける個人向けWeb日程調整アプリ**
 
-[![Deploy to GitHub Pages](https://github.com/xgyazzz/schedule-sync/actions/workflows/deploy.yml/badge.svg)](https://github.com/xgyazzz/schedule-sync/actions/workflows/deploy.yml)
+[![Deploy to GitHub Pages](https://github.com/xgyazzz/awase/actions/workflows/deploy.yml/badge.svg)](https://github.com/xgyazzz/awase/actions/workflows/deploy.yml)
 
-🌐 **ライブデモ**: https://xgyazzz.github.io/schedule-sync/
+🌐 **ライブデモ**: https://xgyazzz.github.io/awase/
 （トップページの「3秒で試す（デモを見る）」から、ログイン不要ですぐに操作感を体験できます）
 
 ---

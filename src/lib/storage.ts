@@ -210,7 +210,7 @@ export async function createEvent(input: {
 }
 
 export async function fetchEvent(eventId: string): Promise<ScheduleEvent | null> {
-  if (eventId === 'demo' && !isSupabaseConfigured) {
+  if (eventId === 'demo') {
     return ensureDemoEvent()
   }
 
@@ -242,8 +242,10 @@ export async function fetchEvent(eventId: string): Promise<ScheduleEvent | null>
 export async function fetchResponses(
   eventId: string
 ): Promise<ParticipantResponse[]> {
-  if (eventId === 'demo' && !isSupabaseConfigured) {
+  if (eventId === 'demo') {
     ensureDemoEvent()
+    const map = readLocalResponses()
+    return map['demo'] ?? []
   }
 
   const sb = getSupabase()
@@ -275,7 +277,7 @@ export async function saveParticipantResponse(
   const trimmedName = participantName.trim()
   const now = new Date().toISOString()
 
-  const sb = getSupabase()
+  const sb = eventId === 'demo' ? null : getSupabase()
   if (sb) {
     const { data, error } = await sb
       .from('responses')
@@ -324,7 +326,7 @@ export async function updateConfirmedSlot(
   eventId: string,
   slot: ConfirmedSlot | null
 ): Promise<void> {
-  const sb = getSupabase()
+  const sb = eventId === 'demo' ? null : getSupabase()
   if (sb) {
     const { error } = await sb
       .from('events')
